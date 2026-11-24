@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>思考と戦略 | WISE 実践型ワークショップ</title>
+  <meta name="description" content="WISEが四半期に一度ひらく実践型ワークショップ「思考と戦略」。実際のプロジェクトを題材に、要件定義から戦略立案・発表までを1日で体験します。">
+  <meta property="og:title" content="思考と戦略 | WISE 実践型ワークショップ">
+  <meta property="og:description" content="実際のプロジェクトを題材に、考え抜き、戦略を描く1日。定員15名。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="./shiko-senryaku/hero.jpg">
+  <link rel="icon" href="./favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --wise-navy: #0F172A;
+      --wise-blue: #1E40AF;
+      --wise-accent: #3B82F6;
+      --text-gray: #475569;
+      --muted: #94A3B8;
+      --line-gray: #E2E8F0;
+      --bg-soft: #F8FAFC;
+      --font-en: 'Times New Roman', 'Georgia', serif;
+      --font-serif: 'Noto Serif JP', 'Source Han Serif JP', serif;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --header-h: 72px;
+      --gutter: clamp(20px, 5vw, 64px);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); }
+    body {
+      font-family: var(--font-serif); color: var(--wise-navy); background: #fff;
+      line-height: 1.9; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    .en { font-family: var(--font-en); }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 var(--gutter); }
+
+    /* ---------- Header ---------- */
+    .site-header {
+      position: fixed; inset: 0 0 auto; z-index: 50; height: var(--header-h);
+      display: flex; justify-content: space-between; align-items: center; padding: 0 var(--gutter);
+      transition: background .4s, border-color .4s; border-bottom: 1px solid transparent;
+    }
+    .site-header.is-solid { background: rgba(255,255,255,.96); border-color: var(--line-gray); backdrop-filter: blur(8px); }
+    .logo { display: flex; align-items: center; gap: 14px; text-decoration: none; }
+    .logo img { height: 52px; width: auto; transition: filter .4s; filter: brightness(0) invert(1); }
+    .site-header.is-solid .logo img { filter: none; }
+    .logo-sub { font-family: var(--font-en); font-size: .68rem; letter-spacing: .35em; color: #fff; transition: color .4s; padding-left: 14px; border-left: 1px solid rgba(255,255,255,.4); }
+    .site-header.is-solid .logo-sub { color: var(--text-gray); border-color: var(--line-gray); }
+    .gnav { display: flex; align-items: center; gap: 34px; }
+    .gnav a { font-family: var(--font-en); font-size: .74rem; letter-spacing: .3em; text-decoration: none; color: #fff; transition: color .3s; }
+    .site-header.is-solid .gnav a { color: var(--text-gray); }
+    .gnav a:hover { color: var(--wise-accent) !important; }
+    .gnav .nav-entry { color: #fff !important; background: var(--wise-blue); padding: 10px 26px; letter-spacing: .25em; }
+    .gnav .nav-entry:hover { background: var(--wise-accent); }
+
+    /* ---------- Buttons ---------- */
+    .btn-primary {
+      position: relative; display: inline-flex; align-items: center; gap: 16px;
+      padding: 18px 44px; background: var(--wise-blue); color: #fff; border: none; border-radius: 2px; cursor: pointer;
+      font-family: var(--font-serif); font-weight: 700; font-size: 1rem; letter-spacing: .2em; text-decoration: none;
+      overflow: hidden; transition: transform .4s var(--ease);
+    }
+    .btn-primary::before { content: ''; position: absolute; inset: 0; background: var(--wise-accent); transform: translateX(-101%); transition: transform .5s var(--ease); }
+    .btn-primary > * { position: relative; }
+    .btn-primary:hover::before { transform: none; }
+    .btn-primary:hover { transform: translateY(-2px); }
+    .btn-primary .arrow { transition: transform .4s var(--ease); }
+    .btn-primary:hover .arrow { transform: translateX(6px); }
+    .btn-primary:disabled { opacity: .5; cursor: not-allowed; }
+    .btn-primary:disabled::before { display: none; }
+
+    /* ---------- Hero ---------- */
+    .hero { position: relative; min-height: 100svh; display: flex; align-items: flex-end; color: #fff; overflow: hidden; }
+    .hero { background: #070B18; }
+    .hero-bg { position: absolute; inset: 0; background: url('./shiko-senryaku/hero.jpg') 78% center / cover no-repeat; filter: saturate(.75) contrast(1.05); transform: scale(1.08); animation: heroZoom 16s var(--ease) forwards; }
+    @keyframes heroZoom { to { transform: scale(1); } }
+    .hero::after {
+      content: ''; position: absolute; inset: 0;
+      background:
+        linear-gradient(90deg, rgba(7,11,24,.97) 0%, rgba(7,11,24,.88) 34%, rgba(7,11,24,.35) 68%, rgba(7,11,24,.2) 100%),
+        linear-gradient(0deg, rgba(7,11,24,.95) 0%, rgba(7,11,24,0) 40%);
+    }
+    .hero-bigword {
+      position: absolute; z-index: 1; right: -1vw; top: calc(var(--header-h) + 2vh); pointer-events: none;
+      font-family: var(--font-en); font-weight: 700; font-size: 15vw; line-height: .9; letter-spacing: -.02em;
+      color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.14); white-space: nowrap;
+      writing-mode: vertical-rl; transform: rotate(180deg); height: calc(100% - var(--header-h) - 4vh); text-align: center;
+    }
+    .hero-inner { position: relative; z-index: 2; width: 100%; padding-top: calc(var(--header-h) + 60px); padding-bottom: clamp(40px, 8vh, 80px); }
+    .hero-label { font-family: var(--font-en); font-size: .78rem; letter-spacing: .5em; font-weight: 700; color: #93C5FD; display: flex; align-items: center; gap: 18px; }
+    .hero-label::before { content: ''; width: 48px; height: 1px; background: #3B82F6; }
+    .hero-title { font-size: clamp(3.6rem, 10.5vw, 9.5rem); font-weight: 900; letter-spacing: .06em; line-height: 1.1; margin: 22px 0 10px; text-shadow: 0 10px 40px rgba(0,0,0,.35); }
+    .hero-title .to { font-size: .42em; font-weight: 400; margin: 0 .12em; vertical-align: .4em; color: #60A5FA; }
+    .hero-title .dot { color: #3B82F6; }
+    .hero-en { font-family: var(--font-en); font-style: italic; font-size: clamp(1rem, 2vw, 1.35rem); letter-spacing: .2em; color: rgba(255,255,255,.75); }
+    .hero-lead { font-size: clamp(1rem, 1.6vw, 1.2rem); letter-spacing: .1em; margin: 28px 0 40px; max-width: 34em; }
+    .hero-meta { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 0; border-top: 1px solid rgba(255,255,255,.25); margin-top: 48px; }
+    .hero-meta div { padding: 18px 40px 0 0; margin-right: 40px; border-right: 1px solid rgba(255,255,255,.18); }
+    .hero-meta div:last-child { border-right: none; margin-right: 0; }
+    .hero-meta dt { font-family: var(--font-en); font-size: .66rem; letter-spacing: .35em; color: #93C5FD; }
+    .hero-meta dd { font-size: 1.02rem; font-weight: 700; letter-spacing: .06em; line-height: 1.6; }
+    .hero-meta dd small { font-weight: 400; font-size: .78rem; color: rgba(255,255,255,.7); margin-left: 6px; }
+    .scroll-cue { position: absolute; right: var(--gutter); bottom: 40px; z-index: 1; font-family: var(--font-en); font-size: .66rem; letter-spacing: .4em; writing-mode: vertical-rl; color: rgba(255,255,255,.7); }
+    .scroll-cue::after { content: ''; display: block; width: 1px; height: 60px; margin: 12px auto 0; background: rgba(255,255,255,.5); animation: cue 2.2s var(--ease) infinite; transform-origin: top; }
+    @keyframes cue { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+
+    /* ---------- Sections ---------- */
+    section { padding: clamp(56px, 8vw, 100px) 0; }
+    .sec-head { margin-bottom: clamp(28px, 4vw, 48px); }
+    .sec-label { font-family: var(--font-en); font-weight: 900; font-size: .8rem; letter-spacing: .55em; color: var(--wise-blue); display: flex; align-items: center; gap: 16px; }
+    .sec-label::before { content: ''; width: 36px; height: 1px; background: currentColor; }
+    .sec-label .no { font-weight: 400; font-style: italic; font-size: 1.05rem; letter-spacing: .05em; order: -1; }
+    .sec-label .no::after { content: ''; }
+    .sec-title { font-size: clamp(1.6rem, 3.4vw, 2.5rem); font-weight: 900; letter-spacing: .08em; line-height: 1.6; margin-top: 14px; }
+    .sec-lead { color: var(--text-gray); margin-top: 18px; max-width: 40em; letter-spacing: .04em; }
+
+    /* About */
+    .about-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(40px, 6vw, 90px); align-items: center; }
+    .about-photo { position: relative; }
+    .about-photo img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+    .about-photo::before { content: ''; position: absolute; inset: 24px -24px -24px 24px; border: 1px solid var(--wise-accent); z-index: -1; }
+    .gains { list-style: none; margin-top: 36px; border-top: 1px solid var(--wise-navy); }
+    .gains li { display: grid; grid-template-columns: 56px 1fr; align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--line-gray); font-weight: 700; letter-spacing: .06em; }
+    .gains .n { font-family: var(--font-en); font-weight: 400; font-style: italic; font-size: 1.4rem; color: var(--wise-accent); }
+
+    /* Program */
+    .project { background: var(--wise-navy); color: #fff; }
+    .project .sec-label { color: #93C5FD; }
+    .project .sec-lead { color: rgba(255,255,255,.72); }
+    .phase-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .phase-card figure { position: relative; overflow: hidden; }
+    .phase-card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; transition: transform 1.2s var(--ease); }
+    .phase-card:hover img { transform: scale(1.05); }
+    .phase-card figure::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(15,23,42,.85), rgba(15,23,42,0) 55%); }
+    .phase-card .big { position: absolute; z-index: 1; left: 20px; bottom: 6px; font-family: var(--font-en); font-size: 4.2rem; line-height: 1; color: #fff; }
+    .phase-card .tag { display: block; font-family: var(--font-en); font-size: .7rem; letter-spacing: .35em; color: #60A5FA; margin-top: 22px; }
+    .phase-card h3 { font-size: 1.2rem; font-weight: 900; letter-spacing: .08em; margin: 18px 0 6px; }
+    .phase-card p { font-size: .88rem; color: rgba(255,255,255,.68); }
+
+    /* Schedule */
+    .sched-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(40px, 6vw, 80px); align-items: start; }
+    .sched { list-style: none; border-top: 1px solid var(--wise-navy); }
+    .sched li { display: grid; grid-template-columns: 96px 1fr; align-items: baseline; padding: 17px 0; border-bottom: 1px solid var(--line-gray); }
+    .sched time { font-family: var(--font-en); font-size: 1.15rem; color: var(--text-gray); }
+    .sched b { font-weight: 700; letter-spacing: .06em; }
+    .sched .k { font-family: var(--font-en); font-size: .66rem; letter-spacing: .3em; color: var(--wise-accent); font-weight: 700; margin-right: 12px; }
+    .sched li.is-key time { color: var(--wise-blue); }
+    .sched-photo { position: sticky; top: calc(var(--header-h) + 30px); }
+    .sched-photo img { width: 100%; aspect-ratio: 4/5; object-fit: cover; }
+    .sched-photo figcaption { font-size: .78rem; color: var(--muted); margin-top: 10px; letter-spacing: .06em; }
+
+    /* After */
+    .after { background: #070B18; color: #fff; }
+    .after .sec-label { color: #93C5FD; }
+    .after-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid rgba(255,255,255,.18); }
+    .after-item { padding: 30px 40px 0 0; margin-right: 40px; border-right: 1px solid rgba(255,255,255,.12); }
+    .after-item:last-child { border-right: none; margin-right: 0; }
+    .after-item .en { font-size: .7rem; letter-spacing: .35em; color: #60A5FA; font-weight: 700; }
+    .after-item .big { font-size: clamp(3.4rem, 6vw, 5rem); font-weight: 400; line-height: 1.1; margin: 10px 0 14px; letter-spacing: 0; color: #fff; }
+    .after-item .big small { font-family: var(--font-serif); font-size: 1rem; margin-left: 6px; font-weight: 700; }
+    .after-item h3 { font-size: 1.2rem; font-weight: 900; letter-spacing: .06em; margin: 14px 0 12px; line-height: 1.6; }
+    .after-item p { font-size: .88rem; color: rgba(255,255,255,.68); }
+
+    /* Outline */
+    .outline { display: grid; grid-template-columns: 1fr 1fr; column-gap: 60px; border-top: 1px solid var(--wise-navy); }
+    .outline div { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--line-gray); }
+    .outline dt { font-weight: 700; letter-spacing: .1em; font-size: .9rem; }
+    .outline dd { color: var(--text-gray); letter-spacing: .04em; }
+    .outline dd small { display: block; font-size: .8rem; color: var(--muted); }
+    .outline dd a { color: var(--wise-blue); }
+
+    /* ---------- Entry ---------- */
+    .entry { background: radial-gradient(1200px 600px at 85% 0%, rgba(30,64,175,.45), transparent 60%), #070B18; color: #fff; }
+    .entry .sec-label { color: #93C5FD; }
+    .entry .sec-lead { color: rgba(255,255,255,.7); }
+    .entry-grid { display: grid; grid-template-columns: 300px 1fr; gap: 60px; align-items: start; }
+    .entry-side { position: sticky; top: calc(var(--header-h) + 30px); }
+    .entry-side .sec-title { font-size: clamp(1.8rem, 3vw, 2.4rem); }
+    .stepper { list-style: none; border-left: 1px solid rgba(255,255,255,.2); margin-top: 34px; }
+    .stepper li { position: relative; padding: 0 0 22px 28px; color: rgba(255,255,255,.4); transition: color .4s; }
+    .stepper li:last-child { padding-bottom: 0; }
+    .stepper li::before { content: ''; position: absolute; left: -6px; top: 7px; width: 11px; height: 11px; border-radius: 50%; background: #070B18; border: 1px solid rgba(255,255,255,.4); transition: all .4s; }
+    .stepper li.is-active, .stepper li.is-done { color: #fff; }
+    .stepper li.is-active::before { background: var(--wise-accent); border-color: var(--wise-accent); box-shadow: 0 0 0 6px rgba(59,130,246,.25); }
+    .stepper li.is-done::before { background: #fff; border-color: #fff; }
+    .entry .form-card { color: var(--wise-navy); box-shadow: 0 40px 80px -30px rgba(0,0,0,.6); border: none; }
+    .stepper .s-en { font-family: var(--font-en); font-size: .7rem; letter-spacing: .4em; font-weight: 700; display: block; line-height: 1.4; }
+    .stepper .s-ja { font-size: 1rem; font-weight: 700; letter-spacing: .08em; }
+
+    .form-card { background: #fff; border: 1px solid var(--line-gray); box-shadow: 0 30px 60px -30px rgba(15,23,42,.18); min-width: 0; }
+    .progress { height: 3px; background: var(--line-gray); }
+    .progress-bar { height: 100%; width: 0; background: linear-gradient(90deg, var(--wise-blue), var(--wise-accent)); transition: width .6s var(--ease); }
+    .step { display: none; padding: 40px 52px 10px; animation: stepIn .6s var(--ease); }
+    .step.is-current { display: block; }
+    @keyframes stepIn { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: none; } }
+    .step-title { font-size: 1.35rem; font-weight: 900; letter-spacing: .1em; line-height: 1.5; }
+    .step-desc { color: var(--text-gray); font-size: .86rem; margin: 4px 0 30px; }
+    .field { margin-bottom: 28px; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .field-row > * { min-width: 0; }
+    .label { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: .88rem; letter-spacing: .08em; margin-bottom: 10px; }
+    .label small { font-weight: 400; color: var(--muted); font-size: .75rem; letter-spacing: .04em; }
+    .req { font-size: .64rem; padding: 1px 7px; letter-spacing: .1em; font-weight: 700; background: var(--wise-navy); color: #fff; }
+    .opt { font-size: .64rem; padding: 0 6px; letter-spacing: .1em; border: 1px solid var(--muted); color: var(--muted); }
+    .input {
+      width: 100%; font: inherit; font-size: 1rem; color: var(--wise-navy);
+      padding: 14px 18px; border: 1px solid var(--line-gray); background: var(--bg-soft);
+      transition: border-color .3s, background .3s, box-shadow .3s; border-radius: 0; appearance: none;
+    }
+    .input::placeholder { color: #CBD5E1; }
+    .input:focus { outline: none; border-color: var(--wise-accent); background: #fff; box-shadow: 0 0 0 4px rgba(59,130,246,.12); }
+    .field.is-ok .input { border-color: #CBD5E1; background: #fff; }
+    .field.is-error .input { border-color: #E11D48; }
+    .err { display: none; color: #E11D48; font-size: .76rem; margin-top: 4px; }
+    .field.is-error .err { display: block; }
+    .hint { font-size: .76rem; color: var(--muted); margin-top: 4px; }
+    .field.is-error .hint { display: none; }
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+    .chip input { position: absolute; opacity: 0; pointer-events: none; }
+    .chip span {
+      display: inline-flex; align-items: center; padding: 10px 20px; cursor: pointer;
+      border: 1px solid var(--line-gray); background: #fff; font-size: .9rem; letter-spacing: .06em;
+      transition: all .3s var(--ease); user-select: none;
+    }
+    .chip span:hover { border-color: var(--wise-accent); }
+    .chip input:checked + span { background: var(--wise-navy); border-color: var(--wise-navy); color: #fff; }
+    .chip input:focus-visible + span { box-shadow: 0 0 0 4px rgba(59,130,246,.25); }
+    .date-opts { display: grid; gap: 10px; }
+    .date-opt input { position: absolute; opacity: 0; pointer-events: none; }
+    .date-opt .box { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 20px; border: 1px solid var(--line-gray); cursor: pointer; transition: all .3s var(--ease); }
+    .date-opt .box:hover { border-color: var(--wise-accent); }
+    .date-opt b { font-size: 1.02rem; letter-spacing: .06em; }
+    .date-opt small { font-size: .8rem; color: var(--text-gray); }
+    .date-opt input:checked + .box { border-color: var(--wise-accent); background: #EFF6FF; box-shadow: 0 0 0 1px var(--wise-accent); }
+    .date-opt input:focus-visible + .box { box-shadow: 0 0 0 4px rgba(59,130,246,.25); }
+    .sub-panel { margin: -12px 0 28px; padding: 18px 20px 2px; border-left: 2px solid var(--wise-accent); background: var(--bg-soft); }
+    .sub-panel .field { margin-bottom: 16px; }
+    .sub-panel .input { background: #fff; padding: 10px 14px; }
+    .confirm { border-top: 1px solid var(--line-gray); margin-bottom: 18px; }
+    .confirm div { display: grid; grid-template-columns: 130px 1fr; gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--line-gray); font-size: .9rem; }
+    .confirm dt { color: var(--muted); font-size: .8rem; letter-spacing: .08em; }
+    .confirm dd { word-break: break-word; }
+    .agree { display: flex; gap: 10px; align-items: flex-start; font-size: .88rem; color: var(--text-gray); cursor: pointer; }
+    .agree input { width: 17px; height: 17px; margin-top: 5px; accent-color: var(--wise-accent); }
+    .agree a { color: var(--wise-blue); }
+    .step-nav { padding: 0 52px 36px; }
+    .nav { display: flex; justify-content: space-between; align-items: center; padding-top: 24px; border-top: 1px solid var(--line-gray); }
+    .send-err { color: #E11D48; font-size: .8rem; margin-bottom: 10px; }
+    .btn-back { background: none; border: none; font: inherit; color: var(--text-gray); cursor: pointer; letter-spacing: .15em; font-size: .88rem; padding: 10px 0; }
+    .btn-back:hover { color: var(--wise-navy); }
+    .btn-back[hidden] { display: inline-block !important; visibility: hidden; }
+    .thanks { display: none; padding: 64px 44px; text-align: center; animation: stepIn .8s var(--ease); }
+    .thanks.is-current { display: block; }
+    .thanks-mark { width: 80px; height: 80px; margin: 0 auto 28px; border-radius: 50%; border: 1px solid var(--wise-accent); display: grid; place-items: center; }
+    .thanks-mark svg { width: 34px; height: 34px; stroke: var(--wise-accent); stroke-width: 2; fill: none; stroke-dasharray: 40; stroke-dashoffset: 40; animation: draw .9s .3s var(--ease) forwards; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    .thanks h3 { font-size: 1.6rem; font-weight: 900; letter-spacing: .12em; line-height: 1.6; }
+    .thanks p { color: var(--text-gray); margin: 16px auto 0; max-width: 30em; font-size: .92rem; }
+    .thanks .back-link { display: inline-block; margin-top: 32px; font-family: var(--font-en); letter-spacing: .3em; font-size: .8rem; text-decoration: none; border-bottom: 1px solid var(--wise-accent); padding-bottom: 4px; }
+
+    /* Footer */
+    .site-footer { background: var(--wise-navy); color: rgba(255,255,255,.7); padding: 50px 0 calc(40px + env(safe-area-inset-bottom, 0px)); font-size: .8rem; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+    .footer-links { display: flex; gap: 28px; flex-wrap: wrap; }
+    .footer-links a { text-decoration: none; letter-spacing: .1em; }
+    .footer-links a:hover { color: #fff; }
+    .copy { font-family: var(--font-en); letter-spacing: .2em; font-size: .7rem; }
+
+    /* Mobile sticky CTA */
+    .sticky-cta { display: none; }
+
+    /* Reveal */
+    .nw { white-space: nowrap; font-weight: inherit; }
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 1s var(--ease), transform 1s var(--ease); }
+    .reveal.is-in { opacity: 1; transform: none; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 960px) {
+      .gnav a:not(.nav-entry) { display: none; }
+      .about-grid, .sched-grid, .entry-grid { grid-template-columns: 1fr; }
+      .about-photo::before { inset: 14px -10px -14px 14px; }
+      .phase-cards, .after-list, .outline { grid-template-columns: 1fr; }
+      .phase-cards { gap: 28px; }
+      .after-item { border-right: none; margin-right: 0; padding: 22px 0; border-bottom: 1px solid rgba(255,255,255,.12); }
+      .after-item .big { margin: 4px 0 6px; }
+      .after-item h3 { margin: 6px 0; }
+      .after-item:last-child { border-bottom: none; }
+      .sched-photo { position: static; }
+      .sched-photo img { aspect-ratio: 3/2; }
+      .entry-side { position: static; }
+      .stepper { display: flex; border-left: none; border-top: 1px solid var(--line-gray); margin-top: 24px; }
+      .stepper li, .stepper li:last-child { flex: 1; padding: 12px 2px; text-align: center; }
+      .stepper li::before { left: 50%; top: -6px; transform: translateX(-50%); }
+      .stepper .s-en { display: none; }
+      .stepper .s-ja { font-size: .8rem; }
+    }
+    @media (max-width: 640px) {
+      :root { --header-h: 60px; }
+      .logo img { height: 40px; }
+      .logo-sub { display: none; }
+      .gnav .nav-entry { padding: 8px 16px; font-size: .68rem; }
+      .hero-meta { grid-template-columns: 1fr 1fr; }
+      .hero-meta div { padding: 14px 0 0; margin-right: 0; border-right: none; }
+      .hero-cta { display: flex; }
+      .hero-cta .btn-primary { flex: 1; justify-content: center; }
+      .scroll-cue, .hero-bigword { display: none; }
+      .hero-label { font-size: .66rem; letter-spacing: .28em; gap: 12px; }
+      .hero-label::before { width: 28px; }
+      .sec-label { letter-spacing: .35em; gap: 12px; }
+      .sched li { grid-template-columns: 70px 1fr; padding: 14px 0; }
+      .sched time { font-size: 1rem; }
+      .sched .k { display: block; margin: 0 0 2px; }
+      .outline div { grid-template-columns: 88px 1fr; gap: 10px; padding: 16px 0; }
+      .step { padding: 28px 20px 4px; }
+      .step-title { font-size: 1.2rem; }
+      .field-row { gap: 12px; }
+      .input { padding: 12px 14px; font-size: 16px; }
+      .chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
+      .chips-grad { grid-template-columns: repeat(4, 1fr); }
+      .chip span { width: 100%; justify-content: center; padding: 11px 4px; font-size: .84rem; letter-spacing: .02em; }
+      .confirm div { grid-template-columns: 96px 1fr; gap: 10px; }
+      .step-nav { padding: 0 20px 24px; }
+      .nav { gap: 16px; }
+      .step-nav .btn-primary { flex: 1; justify-content: center; padding: 16px 18px; letter-spacing: .12em; }
+      .btn-back[hidden] { display: none !important; }
+      .thanks { padding: 48px 20px; }
+      .sticky-cta {
+        display: flex; position: fixed; inset: auto 0 0; z-index: 40; padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+        background: rgba(255,255,255,.96); border-top: 1px solid var(--line-gray); transform: translateY(110%); transition: transform .5s var(--ease);
+      }
+      .sticky-cta.is-shown { transform: none; }
+      .sticky-cta .btn-primary { flex: 1; justify-content: center; padding: 14px; }
+      .site-footer { padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px)); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+
+  <header class="site-header" id="header">
+    <a href="wise.html" class="logo" aria-label="WISE トップへ">
+      <img src="./shiko-senryaku/logo.png" alt="WISE">
+      <span class="logo-sub">WORKSHOP</span>
+    </a>
+    <nav class="gnav" aria-label="ページ内">
+      <a href="#about">ABOUT</a>
+      <a href="#project">PROGRAM</a>
+      <a href="#schedule">SCHEDULE</a>
+      <a href="#outline">OUTLINE</a>
+      <a href="#entry" class="nav-entry">ENTRY</a>
+    </nav>
+  </header>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" aria-label="思考と戦略">
+    <div class="hero-bg" role="img" aria-label="ワークショップで戦略設計フローを説明するインターン生"></div>
+    <span class="hero-bigword" aria-hidden="true">STRATEGY</span>
+    <div class="hero-inner wrap">
+      <p class="hero-label">WISE QUARTERLY WORKSHOP</p>
+      <h1 class="hero-title">思考<span class="to">と</span>戦略<span class="dot">.</span></h1>
+      <p class="hero-en">Thinking &amp; Strategy</p>
+      <p class="hero-lead">実際のプロジェクトを題材に、考え抜き、戦略を描く。<br>WISEの現場を、1日で体験する実践型ワークショップ。</p>
+      <div class="hero-cta"><a href="#entry" class="btn-primary"><span>参加を申し込む</span><span class="arrow">→</span></a></div>
+      <dl class="hero-meta">
+        <div><dt>DATE</dt><dd data-fill="dateShort"></dd></div>
+        <div><dt>TIME</dt><dd>11:00–15:00<small>受付 10:45〜</small></dd></div>
+        <div><dt>CAPACITY</dt><dd>15名</dd></div>
+        <div><dt>PLACE</dt><dd data-fill="venueShort"></dd></div>
+      </dl>
+    </div>
+    <span class="scroll-cue">SCROLL</span>
+  </section>
+
+
+  <!-- ================= ABOUT ================= -->
+  <section id="about">
+    <div class="wrap about-grid">
+      <figure class="about-photo reveal">
+        <img src="./shiko-senryaku/work2.jpg" alt="チームで議論しながらワークに取り組む参加者" loading="lazy">
+      </figure>
+      <div class="reveal">
+        <p class="sec-label"><span class="no">01</span>ABOUT</p>
+        <h2 class="sec-title">選考ではなく、<br>体験の場として。</h2>
+        <p class="sec-lead">WISEが四半期に一度ひらく、実践型ワークショップ。インターン生が実際の仕事で回しているプロセスを、そのまま体験してもらいます。</p>
+        <ul class="gains">
+          <li><span class="n">01</span>成長できる環境を、実際に体感する</li>
+          <li><span class="n">02</span>自分の現状と課題を知る</li>
+          <li><span class="n">03</span>WISEの文化と価値観に触れる</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROGRAM ================= -->
+  <section class="project" id="project">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="sec-label"><span class="no">02</span>PROGRAM</p>
+        <h2 class="sec-title">題材は、<br>WISEで実際に動いている<br>プロジェクト。</h2>
+        <p class="sec-lead">架空のケースではなく、インターン生が今向き合っているテーマを、現場と同じ進め方で解きます。</p>
+      </div>
+      <div class="phase-cards">
+        <article class="phase-card reveal">
+          <figure><img src="./shiko-senryaku/work1.jpg" alt="チームで課題を整理する参加者" loading="lazy"><span class="big">01</span></figure>
+          <h3>要件定義</h3>
+          <p>何を解くべきかを定め、課題を整理する。</p>
+        </article>
+        <article class="phase-card reveal">
+          <figure><img src="./shiko-senryaku/opening.jpg" alt="インターン生がプロジェクトの背景を説明する様子" loading="lazy"><span class="big">02</span></figure>
+          <h3>現状分析・戦略立案</h3>
+          <p>現状を捉え、選択肢を比べ、打ち手を決める。</p>
+        </article>
+        <article class="phase-card reveal">
+          <figure><img src="./shiko-senryaku/present.jpg" alt="発表とフィードバックの様子" loading="lazy"><span class="big">03</span></figure>
+          <h3>発表・フィードバック</h3>
+          <p>チームで発表し、インターン生から講評を受ける。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SCHEDULE ================= -->
+  <section id="schedule">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="sec-label"><span class="no">03</span>SCHEDULE</p>
+        <h2 class="sec-title">当日の流れ</h2>
+        <p class="sec-lead">集合は10:45、開始は11:00です。</p>
+      </div>
+      <div class="sched-grid">
+        <ol class="sched reveal">
+          <li><time>10:45</time><b>集合・受付</b></li>
+          <li><time>11:00</time><b>オープニング・アイスブレイク</b></li>
+          <li class="is-key"><time>11:20</time><b><span class="k">WORK 01</span>要件定義</b></li>
+          <li><time>12:15</time><b>お昼休憩・交流</b></li>
+          <li class="is-key"><time>12:50</time><b><span class="k">WORK 02</span>現状分析</b></li>
+          <li class="is-key"><time>13:30</time><b><span class="k">WORK 03</span>比較検討・戦略立案</b></li>
+          <li class="is-key"><time>14:20</time><b>最終発表</b></li>
+          <li><time>14:40</time><b>クロージング・フィードバック</b></li>
+          <li><time>15:00</time><b>解散</b></li>
+        </ol>
+        <figure class="sched-photo reveal">
+          <img src="./shiko-senryaku/lunch.jpg" alt="お昼休憩に参加者とインターン生が話す様子" loading="lazy">
+          <figcaption>お昼は、インターン生と一緒に。</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= AFTER ================= -->
+  <section class="after" id="after">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="sec-label"><span class="no">04</span>AFTER</p>
+        <h2 class="sec-title">参加したあとのこと</h2>
+      </div>
+      <div class="after-list reveal">
+        <div class="after-item">
+          <span class="en">CAPACITY</span>
+          <p class="big en">15<small>名</small></p>
+          <p>少人数のチームで、全員が発言・発表します。</p>
+        </div>
+        <div class="after-item">
+          <span class="en">INVITATION</span>
+          <h3>各チームから1名、<br>代表面談へ</h3>
+          <p>当日の取り組みをもとに、代表と話す機会をご用意します。</p>
+        </div>
+        <div class="after-item">
+          <span class="en">NEXT STEP</span>
+          <h3>希望者には、<br>1次面談のご案内</h3>
+          <p>終了後のアンケートで希望された方にご案内します。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= OUTLINE ================= -->
+  <section id="outline">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="sec-label"><span class="no">05</span>OUTLINE</p>
+        <h2 class="sec-title">開催概要</h2>
+      </div>
+      <dl class="outline reveal">
+        <div><dt>日時</dt><dd><span data-fill="datesLong"></span><small>11:00〜15:00（集合・受付 10:45〜）</small></dd></div>
+        <div><dt>会場</dt><dd data-fill="venueLong"></dd></div>
+        <div><dt>対象</dt><dd data-fill="target"></dd></div>
+        <div><dt>定員</dt><dd>15名</dd></div>
+        <div><dt>参加費</dt><dd data-fill="fee"></dd></div>
+        <div><dt>持ち物</dt><dd data-fill="bring"></dd></div>
+        <div><dt>申込締切</dt><dd data-fill="deadline"></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ================= ENTRY ================= -->
+  <section class="entry" id="entry">
+    <div class="wrap entry-grid">
+      <aside class="entry-side">
+        <p class="sec-label"><span class="no">06</span>ENTRY</p>
+        <h2 class="sec-title">参加を申し込む</h2>
+        <p class="sec-lead" style="font-size:.9rem">入力は2分ほどで終わります。</p>
+        <ol class="stepper" id="stepper">
+          <li class="is-active"><span class="s-en">STEP 01</span><span class="s-ja">基本情報</span></li>
+          <li><span class="s-en">STEP 02</span><span class="s-ja">連絡先・日程</span></li>
+          <li><span class="s-en">STEP 03</span><span class="s-ja">確認</span></li>
+        </ol>
+      </aside>
+
+      <form class="form-card" id="entryForm" novalidate>
+        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;">
+        <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+
+        <!-- Step 1 -->
+        <div class="step is-current" data-step="1">
+          <h3 class="step-title">基本情報</h3>
+          <p class="step-desc">まずは、あなたのことを教えてください。</p>
+          <div class="field-row">
+            <div class="field">
+              <label class="label" for="lastName">姓 <span class="req">必須</span></label>
+              <input class="input" id="lastName" name="lastName" placeholder="山田" required autocomplete="family-name">
+              <p class="err">姓を入力してください</p>
+            </div>
+            <div class="field">
+              <label class="label" for="firstName">名 <span class="req">必須</span></label>
+              <input class="input" id="firstName" name="firstName" placeholder="太郎" required autocomplete="given-name">
+              <p class="err">名を入力してください</p>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label class="label" for="lastKana">せい <span class="req">必須</span></label>
+              <input class="input" id="lastKana" name="lastKana" placeholder="やまだ" required data-format="kana">
+              <p class="err">ひらがなで入力してください</p>
+            </div>
+            <div class="field">
+              <label class="label" for="firstKana">めい <span class="req">必須</span></label>
+              <input class="input" id="firstKana" name="firstKana" placeholder="たろう" required data-format="kana">
+              <p class="err">ひらがなで入力してください</p>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label class="label" for="school">大学 <span class="req">必須</span></label>
+              <input class="input" id="school" name="school" placeholder="例：明治大学" required>
+              <p class="err">大学名を入力してください</p>
+            </div>
+            <div class="field">
+              <label class="label" for="faculty">学部・学科 <span class="req">必須</span></label>
+              <input class="input" id="faculty" name="faculty" placeholder="例：商学部 商学科" required>
+              <p class="err">学部・学科を入力してください</p>
+            </div>
+          </div>
+          <div class="field" data-group="grad">
+            <span class="label">卒業年度 <span class="req">必須</span></span>
+            <div class="chips chips-grad" id="gradChips"></div>
+            <p class="err">卒業年度を選んでください</p>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step" data-step="2">
+          <h3 class="step-title">連絡先・参加日程</h3>
+          <p class="step-desc">当日のご案内をお送りする連絡先です。</p>
+          <div class="field">
+            <label class="label" for="email">メールアドレス <span class="req">必須</span></label>
+            <input class="input" id="email" name="email" type="email" placeholder="you@example.com" required autocomplete="email">
+            <p class="err">正しいメールアドレスを入力してください</p>
+          </div>
+          <div class="field">
+            <label class="label" for="tel">電話番号 <span class="req">必須</span></label>
+            <input class="input" id="tel" name="tel" type="tel" inputmode="numeric" maxlength="11" placeholder="09012345678" required autocomplete="tel" data-format="tel">
+            <p class="hint">ハイフンなし・半角数字で入力してください</p>
+            <p class="err">ハイフンなしの10〜11桁で入力してください（例：09012345678）</p>
+          </div>
+          <div class="field" data-group="eventDate">
+            <span class="label">参加日程 <span class="req">必須</span></span>
+            <div class="date-opts" id="dateOpts"></div>
+            <p class="err">参加日程を選んでください</p>
+          </div>
+          <div class="field" data-group="source">
+            <span class="label">このワークショップを知ったきっかけ <span class="req">必須</span></span>
+            <div class="chips" id="sourceChips"></div>
+            <p class="err">いずれかを選んでください</p>
+          </div>
+          <div class="sub-panel" id="sourcePanel" hidden>
+            <div class="field">
+              <label class="label" for="sourceDetail"><span id="sourceDetailLabel">詳細</span> <span class="req">必須</span></label>
+              <input class="input" id="sourceDetail" name="sourceDetail" required>
+              <p class="err">入力してください</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step" data-step="3">
+          <h3 class="step-title">入力内容の確認</h3>
+          <p class="step-desc">内容に間違いがなければ、送信してください。</p>
+          <dl class="confirm" id="confirm"></dl>
+          <div class="field" data-group="agree">
+            <label class="agree"><input type="checkbox" id="agree"> <span><a href="privacy.html" target="_blank" rel="noopener">個人情報の取り扱い</a>に同意します</span></label>
+            <p class="err">同意が必要です</p>
+          </div>
+        </div>
+
+        <!-- Thanks -->
+        <div class="thanks" id="thanks">
+          <div class="thanks-mark"><svg viewBox="0 0 24 24"><polyline points="4 12 10 18 20 6"/></svg></div>
+          <h3>お申し込み、<br>ありがとうございます。</h3>
+          <p>ご登録のメールアドレスに、受付完了のお知らせをお送りしました。<br>当日、お会いできるのを楽しみにしています。</p>
+          <a href="wise.html" class="back-link">WISEをもっと知る ↗</a>
+        </div>
+
+        <div class="step-nav" id="stepNav">
+          <p class="send-err" id="sendErr" hidden>送信に失敗しました。通信環境をご確認のうえ、もう一度お試しください。</p>
+          <div class="nav">
+            <button type="button" class="btn-back" id="backBtn" hidden>← 戻る</button>
+            <button type="button" class="btn-primary" id="nextBtn"><span id="nextLabel">次へ進む</span><span class="arrow">→</span></button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <nav class="footer-links" aria-label="WISE">
+        <a href="wise.html">WISE 公式サイト</a>
+        <a href="privacy.html">個人情報の取り扱い</a>
+      </nav>
+      <p class="copy">© WEBY Inc. / WISE</p>
+    </div>
+  </footer>
+
+  <div class="sticky-cta" id="stickyCta"><a href="#entry" class="btn-primary"><span>参加を申し込む</span><span class="arrow">→</span></a></div>
+
+  <script>
+    /* =========================================================
+       開催ごとに変わる情報は、ここだけ書き換えればページ全体に反映されます
+       ========================================================= */
+    const EVENT = {
+      // 参加日程（複数回あれば並べる。value はシートに記録される文字列）
+      dates: [
+        { value: '2027/1/30（土）', label: '2027年1月30日（土）', note: '11:00〜15:00（受付 10:45〜）' }
+      ],
+      venueShort: '東銀座',
+      venueLong: '東京都中央区銀座2-16-7 二丁目松竹ビル 2F<small>東銀座駅 最寄り ・ <a href="https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%8A%80%E5%BA%A72-16-7" target="_blank" rel="noopener">Googleマップ ↗</a></small>',
+      target: '2029年・2030年・2031年卒業予定の方',
+      fee: '無料',
+      bring: '筆記用具',
+      deadline: '2027年1月16日（土）23:59',
+      deadlineAt: '2027-01-16T23:59:59+09:00', // これを過ぎるとフォームが自動で閉じる
+      gradYears: ['2029年', '2030年', '2031年'],
+      sources: ['WISE公式HP', 'Instagram', 'X', 'Wantedly', 'LinkedIn', '友人・知人の紹介', '大学・キャリアセンター', 'その他']
+    };
+
+    // Apps Script ウェブアプリのURL。空のあいだはモック送信（何も保存されない）
+    const ENTRY_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxFnau9YYq2uIlTBu8NcvFJBfgL-1KatOTqRHQUSkMdNQy_aK75d8kANwGCywu7WdxL/exec';
+
+    /* ---------- Fill event info ---------- */
+    const fills = {
+      dateShort: EVENT.dates.map(d => d.label).join(' / '),
+      datesLong: EVENT.dates.map(d => d.label).join('<br>'),
+      venueShort: EVENT.venueShort, venueLong: EVENT.venueLong,
+      target: EVENT.target, fee: EVENT.fee, bring: EVENT.bring, deadline: EVENT.deadline
+    };
+    document.querySelectorAll('[data-fill]').forEach(el => { el.innerHTML = fills[el.dataset.fill] || ''; });
+
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    document.getElementById('gradChips').innerHTML = EVENT.gradYears
+      .map(y => `<label class="chip"><input type="radio" name="grad" value="${esc(y)}"><span>${esc(y)}</span></label>`).join('');
+    document.getElementById('sourceChips').innerHTML = EVENT.sources
+      .map(s => `<label class="chip"><input type="radio" name="source" value="${esc(s)}"><span>${esc(s)}</span></label>`).join('');
+    document.getElementById('dateOpts').innerHTML = EVENT.dates
+      .map(d => `<label class="date-opt"><input type="radio" name="eventDate" value="${esc(d.value)}"${EVENT.dates.length === 1 ? ' checked' : ''}><span class="box"><b>${esc(d.label)}</b><small>${esc(d.note || '')}</small></span></label>`).join('');
+
+    /* ---------- Header / sticky CTA / reveal ---------- */
+    const header = document.getElementById('header');
+    const sticky = document.getElementById('stickyCta');
+    const entrySec = document.getElementById('entry');
+    function onScroll() {
+      const y = window.scrollY;
+      header.classList.toggle('is-solid', y > window.innerHeight * 0.6);
+      const entryTop = entrySec.getBoundingClientRect().top;
+      sticky.classList.toggle('is-shown', y > window.innerHeight * 0.8 && entryTop > window.innerHeight * 0.6);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(entries => entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      }), { rootMargin: '0px 0px -10% 0px' });
+      document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+    } else {
+      document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-in'));
+    }
+
+    /* ---------- Multi-step form ---------- */
+    const form = document.getElementById('entryForm');
+    const steps = [...form.querySelectorAll('.step')];
+    const stepperItems = [...document.querySelectorAll('#stepper li')];
+    const backBtn = document.getElementById('backBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const nextLabel = document.getElementById('nextLabel');
+    const bar = document.getElementById('progressBar');
+    let current = 0;
+
+    const setError = (field, bad) => { field.classList.toggle('is-error', bad); return !bad; };
+    const isShown = el => !el.closest('[hidden]');
+
+    function validate(stepEl) {
+      let ok = true;
+      stepEl.querySelectorAll('input[required]').forEach(input => {
+        if (!isShown(input)) return;
+        const v = input.value.trim();
+        const bad = !v
+          || (input.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))
+          || (input.dataset.format === 'tel' && !/^0\d{9,10}$/.test(v))
+          || (input.dataset.format === 'kana' && !/^[ぁ-んー\s　]+$/.test(v));
+        ok = setError(input.closest('.field'), bad) && ok;
+      });
+      stepEl.querySelectorAll('[data-group]').forEach(group => {
+        if (!isShown(group)) return;
+        const name = group.dataset.group;
+        const checked = name === 'agree'
+          ? document.getElementById('agree').checked
+          : !!form.querySelector(`input[name="${name}"]:checked`);
+        ok = setError(group, !checked) && ok;
+      });
+      return ok;
+    }
+
+    const DETAIL_SOURCES = { '友人・知人の紹介': '紹介者のお名前', 'その他': '具体的に教えてください' };
+
+    function collectPayload() {
+      const fd = new FormData(form);
+      const data = Object.fromEntries(fd.entries());
+      if (!DETAIL_SOURCES[data.source]) delete data.sourceDetail;
+      return data;
+    }
+
+    function buildConfirm() {
+      const d = collectPayload();
+      const date = EVENT.dates.find(x => x.value === d.eventDate);
+      const rows = [
+        ['氏名', `${d.lastName} ${d.firstName}（${d.lastKana} ${d.firstKana}）`],
+        ['大学・学部', `${d.school} ${d.faculty}`], ['卒業年度', d.grad],
+        ['メールアドレス', d.email], ['電話番号', d.tel],
+        ['参加日程', date ? date.label : d.eventDate],
+        ['知ったきっかけ', d.sourceDetail ? `${d.source}（${d.sourceDetail}）` : d.source]
+      ];
+      const dl = document.getElementById('confirm');
+      dl.innerHTML = '';
+      rows.forEach(([k, v]) => {
+        const div = document.createElement('div');
+        const dt = document.createElement('dt'); dt.textContent = k;
+        const dd = document.createElement('dd'); dd.textContent = v || '—';
+        div.append(dt, dd); dl.append(div);
+      });
+    }
+
+    function render(scroll) {
+      steps.forEach((s, i) => s.classList.toggle('is-current', i === current));
+      stepperItems.forEach((li, i) => { li.classList.toggle('is-active', i === current); li.classList.toggle('is-done', i < current); });
+      backBtn.hidden = current === 0;
+      nextLabel.textContent = current === steps.length - 1 ? '申し込む' : '次へ進む';
+      bar.style.width = Math.round((current / steps.length) * 100) + '%';
+      if (current === steps.length - 1) buildConfirm();
+      if (scroll) form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    nextBtn.addEventListener('click', () => {
+      if (!validate(steps[current])) {
+        const firstErr = steps[current].querySelector('.is-error input');
+        if (firstErr) firstErr.focus();
+        return;
+      }
+      if (current < steps.length - 1) { current++; render(true); return; }
+      submitEntry();
+    });
+    backBtn.addEventListener('click', () => { if (current > 0) { current--; render(true); } });
+
+    async function submitEntry() {
+      const sendErr = document.getElementById('sendErr');
+      sendErr.hidden = true;
+      nextBtn.disabled = true;
+      nextLabel.textContent = '送信中…';
+      try {
+        if (ENTRY_ENDPOINT) {
+          // text/plain で送ると CORS のプリフライトが発生せず、Apps Script でそのまま受け取れる
+          const res = await fetch(ENTRY_ENDPOINT, { method: 'POST', body: JSON.stringify(collectPayload()) });
+          const json = await res.json();
+          if (!json.ok) throw new Error(json.error || (json.errors || []).join(', '));
+        } else {
+          await new Promise(r => setTimeout(r, 900));
+        }
+        steps.forEach(s => s.classList.remove('is-current'));
+        document.getElementById('stepNav').hidden = true;
+        bar.style.width = '100%';
+        stepperItems.forEach(li => { li.classList.remove('is-active'); li.classList.add('is-done'); });
+        document.getElementById('thanks').classList.add('is-current');
+        form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } catch (err) {
+        console.error(err);
+        sendErr.hidden = false;
+        nextBtn.disabled = false;
+        nextLabel.textContent = '申し込む';
+      }
+    }
+
+    // エラー表示は直したら消す
+    form.addEventListener('input', e => {
+      const field = e.target.closest('.field');
+      if (field && field.classList.contains('is-error')) field.classList.remove('is-error');
+      if (field && e.target.matches('input[required]') && e.target.value.trim()) field.classList.add('is-ok');
+    });
+    form.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && e.target.tagName === 'INPUT' && e.target.type !== 'checkbox' && !e.isComposing) { e.preventDefault(); nextBtn.click(); }
+    });
+    form.addEventListener('change', e => {
+      const group = e.target.closest('[data-group]');
+      if (group) group.classList.remove('is-error');
+      if (e.target.name === 'source') {
+        const label = DETAIL_SOURCES[e.target.value];
+        document.getElementById('sourcePanel').hidden = !label;
+        if (label) document.getElementById('sourceDetailLabel').textContent = label;
+      }
+    });
+
+    // 「明治」→「明治大学」
+    const schoolInput = document.getElementById('school');
+    schoolInput.addEventListener('blur', () => {
+      const v = schoolInput.value.trim();
+      if (v && !/(大学|大学院|大学校|短大|高専|学校|University|College)$/i.test(v)) schoolInput.value = `${v}大学`;
+    });
+    // 電話番号：全角→半角、ハイフン除去
+    const tel = document.getElementById('tel');
+    tel.addEventListener('input', () => {
+      tel.value = tel.value.replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(/\D/g, '').slice(0, 11);
+    });
+
+    render(false);
+
+    // 締切後はフォームを閉じる
+    if (Date.now() > new Date(EVENT.deadlineAt).getTime()) {
+      steps.forEach(s => s.classList.remove('is-current'));
+      document.getElementById('stepNav').hidden = true;
+      const t = document.getElementById('thanks');
+      t.querySelector('h3').innerHTML = '今回の受付は、<br>終了しました。';
+      t.querySelector('p').innerHTML = 'たくさんのお申し込み、ありがとうございました。<br>次回の開催は、WISEの公式サイトでお知らせします。';
+      t.classList.add('is-current');
+      document.querySelectorAll('a[href="#entry"] span:first-child').forEach(s => { s.textContent = '受付は終了しました'; });
+    }
+  </script>
+</body>
+</html>
