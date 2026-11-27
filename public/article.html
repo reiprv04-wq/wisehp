@@ -1481,7 +1481,7 @@
 
     .not-found a:hover { background: var(--accent); color: white; }
   </style>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 </head>
 <body>
 
@@ -1544,7 +1544,18 @@
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // リンクは http・https だけ許可（javascript: などを防ぐ）
+    function safeUrl(u, fallback = '#') {
+      const s = String(u ?? '').trim();
+      if (!s) return fallback;
+      try {
+        const url = new URL(s, location.href);
+        return ['http:', 'https:'].includes(url.protocol) ? s : fallback;
+      } catch { return fallback; }
     }
 
     function textToParas(text, cls) {
@@ -1603,7 +1614,7 @@
         const imgHtml = a.img
           ? `<img src="${esc(a.img)}" alt="">`
           : '';
-        return `<a href="article.html?id=${a.id}" class="rel-card">
+        return `<a href="article.html?id=${encodeURIComponent(a.id)}" class="rel-card">
           <div class="rel-card-img">${imgHtml}</div>
           <div class="rel-card-body">
             <div class="rel-card-meta">
@@ -1939,7 +1950,7 @@
       ).join('');
 
       const linksHtml = relLinks.map(l =>
-        `<a href="${esc(l.url || '#')}" class="sidebar-link-row" target="_blank" rel="noopener">
+        `<a href="${esc(safeUrl(l.url))}" class="sidebar-link-row" target="_blank" rel="noopener">
           <div class="sidebar-link-dot"></div>
           <span class="sidebar-link-text">${esc(l.text || l.url || '')}</span>
         </a>`
@@ -1982,7 +1993,7 @@
             <div class="info-cell">
               <span class="info-label">URL / VENUE</span>
               <span class="info-value">${a.urlVenue
-                ? `<a href="${esc(a.urlVenue)}" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none;">${esc(a.urlVenue)}</a>`
+                ? `<a href="${esc(safeUrl(a.urlVenue))}" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none;">${esc(a.urlVenue)}</a>`
                 : '—'
               }</span>
             </div>
@@ -2043,7 +2054,7 @@
               <div class="cta-title">${esc(a.sourceTitle || a.sourceUrl || '')}</div>
               <span class="cta-meta">${esc(a.mediaName || '')}${a.date ? ' — ' + esc(a.date) : ''}</span>
             </div>
-            <a href="${esc(a.sourceUrl || '#')}" class="cta-btn" target="_blank" rel="noopener">
+            <a href="${esc(safeUrl(a.sourceUrl))}" class="cta-btn" target="_blank" rel="noopener">
               VIEW SOURCE <span>→</span>
             </a>
           </div>
