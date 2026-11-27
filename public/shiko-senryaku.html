@@ -6,9 +6,11 @@
   <title>思考と戦略 | WISE 実践型ワークショップ</title>
   <meta name="description" content="WISEが四半期に一度ひらく実践型ワークショップ「思考と戦略」。実際のプロジェクトを題材に、要件定義から戦略立案・発表までを1日で体験します。">
   <meta property="og:title" content="思考と戦略 | WISE 実践型ワークショップ">
-  <meta property="og:description" content="実際のプロジェクトを題材に、考え抜き、戦略を描く1日。定員15名。">
+  <meta property="og:description" content="実際のプロジェクトを題材に、考え抜き、戦略を描く1日。定員20名。">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="./shiko-senryaku/hero.jpg">
+  <meta property="og:url" content="https://wise.weby.co.jp/shiko-senryaku.html">
+  <meta property="og:image" content="https://wise.weby.co.jp/shiko-senryaku/hero.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="./favicon.ico" sizes="any">
   <link rel="icon" type="image/png" href="./icon-192.png">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
@@ -145,6 +147,42 @@
     .phase-card h3 { font-size: 1.2rem; font-weight: 900; letter-spacing: .08em; margin: 18px 0 6px; }
     .phase-card p { font-size: .88rem; color: rgba(255,255,255,.68); }
 
+    /* Scene gallery */
+    .scene { background: var(--bg-soft); overflow: hidden; }
+    .scene .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
+    .g-track {
+      --pad: max(var(--gutter), calc((100% - 1180px) / 2 + var(--gutter)));
+      display: flex; gap: clamp(14px, 2vw, 24px); overflow-x: auto; overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); padding: 0 var(--pad) 4px;
+      scrollbar-width: none; -webkit-overflow-scrolling: touch; cursor: grab;
+    }
+    .g-track::-webkit-scrollbar { display: none; }
+    .g-track:focus-visible { outline: 2px solid var(--wise-accent); outline-offset: 4px; }
+    .g-track.is-dragging { cursor: grabbing; scroll-snap-type: none; }
+    .g-track.is-dragging .g-slide { pointer-events: none; }
+    .g-slide { flex: 0 0 min(80vw, 620px); scroll-snap-align: start; user-select: none; }
+    .g-slide .ph { overflow: hidden; background: var(--line-gray); }
+    .g-slide img { width: 100%; aspect-ratio: 3/2; object-fit: cover; transition: transform 1.2s var(--ease); -webkit-user-drag: none; }
+    .g-slide:hover img { transform: scale(1.03); }
+    .g-slide figcaption { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; align-items: baseline; margin-top: 14px; }
+    .g-slide .g-no { font-family: var(--font-en); font-style: italic; color: var(--wise-accent); font-size: 1.1rem; grid-row: span 2; }
+    .g-slide .g-tag { font-family: var(--font-en); font-size: .66rem; letter-spacing: .32em; color: var(--muted); font-weight: 700; }
+    .g-slide .g-cap { font-weight: 700; letter-spacing: .06em; font-size: .95rem; line-height: 1.7; }
+    .g-ctrl { display: flex; align-items: center; gap: 22px; margin-top: 28px; }
+    .g-count { font-family: var(--font-en); font-size: .9rem; letter-spacing: .12em; color: var(--text-gray); min-width: 4.5em; }
+    .g-count b { color: var(--wise-navy); font-weight: 400; }
+    .g-bar { flex: 1; height: 1px; background: var(--line-gray); position: relative; }
+    .g-bar i { position: absolute; left: 0; top: -1px; height: 3px; background: var(--wise-blue); width: 0; transition: width .4s var(--ease); }
+    .g-btns { display: flex; gap: 10px; }
+    .g-btn {
+      width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--wise-navy); background: transparent;
+      color: var(--wise-navy); font: inherit; font-size: 1.1rem; cursor: pointer; display: grid; place-items: center;
+      transition: background .3s, color .3s, opacity .3s;
+    }
+    .g-btn:hover:not(:disabled) { background: var(--wise-navy); color: #fff; }
+    .g-btn:disabled { opacity: .25; cursor: default; }
+    .g-hint { font-family: var(--font-en); font-size: .7rem; letter-spacing: .35em; color: var(--muted); white-space: nowrap; display: none; }
+
     /* Schedule */
     .sched-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(40px, 6vw, 80px); align-items: start; }
     .sched { list-style: none; border-top: 1px solid var(--wise-navy); }
@@ -160,7 +198,7 @@
     /* After */
     .after { background: #070B18; color: #fff; }
     .after .sec-label { color: #93C5FD; }
-    .after-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid rgba(255,255,255,.18); }
+    .after-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; border-top: 1px solid rgba(255,255,255,.18); }
     .after-item { padding: 30px 40px 0 0; margin-right: 40px; border-right: 1px solid rgba(255,255,255,.12); }
     .after-item:last-child { border-right: none; margin-right: 0; }
     .after-item .en { font-size: .7rem; letter-spacing: .35em; color: #60A5FA; font-weight: 700; }
@@ -315,6 +353,10 @@
       .hero-label { font-size: .66rem; letter-spacing: .28em; gap: 12px; }
       .hero-label::before { width: 28px; }
       .sec-label { letter-spacing: .35em; gap: 12px; }
+      .g-hint { display: block; }
+      .g-btn { width: 44px; height: 44px; font-size: 1rem; }
+      .g-ctrl { gap: 16px; margin-top: 22px; }
+      .g-slide .g-cap { font-size: .9rem; }
       .sched li { grid-template-columns: 70px 1fr; padding: 14px 0; }
       .sched time { font-size: 1rem; }
       .sched .k { display: block; margin: 0 0 2px; }
@@ -361,6 +403,7 @@
     <nav class="gnav" aria-label="ページ内">
       <a href="#about">ABOUT</a>
       <a href="#project">PROGRAM</a>
+      <a href="#scene">SCENE</a>
       <a href="#schedule">SCHEDULE</a>
       <a href="#outline">OUTLINE</a>
       <a href="#entry" class="nav-entry">ENTRY</a>
@@ -380,7 +423,7 @@
       <dl class="hero-meta">
         <div><dt>DATE</dt><dd data-fill="dateShort"></dd></div>
         <div><dt>TIME</dt><dd>11:00–15:00<small>受付 10:45〜</small></dd></div>
-        <div><dt>CAPACITY</dt><dd>15名</dd></div>
+        <div><dt>CAPACITY</dt><dd>20名</dd></div>
         <div><dt>PLACE</dt><dd data-fill="venueShort"></dd></div>
       </dl>
     </div>
@@ -435,11 +478,65 @@
     </div>
   </section>
 
+  <!-- ================= SCENE ================= -->
+  <section class="scene" id="scene">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <p class="sec-label"><span class="no">03</span>SCENE</p>
+          <h2 class="sec-title">当日の様子</h2>
+          <p class="sec-lead">前回開催の1日を、写真でご紹介します。</p>
+        </div>
+        <span class="g-hint" aria-hidden="true">SWIPE →</span>
+      </div>
+    </div>
+    <div class="gallery reveal">
+      <div class="g-track" id="gTrack" tabindex="0" role="region" aria-roledescription="carousel" aria-label="当日の様子の写真（横にスクロールできます）">
+        <figure class="g-slide">
+          <div class="ph"><img src="./shiko-senryaku/opening.jpg" alt="オープニングでWISEについて説明するインターン生" loading="lazy" draggable="false"></div>
+          <figcaption><span class="g-no">01</span><span class="g-tag">OPENING</span><span class="g-cap">オープニング。WISEが大切にしていることから。</span></figcaption>
+        </figure>
+        <figure class="g-slide">
+          <div class="ph"><img src="./shiko-senryaku/hero.jpg" alt="戦略設計フローを説明するインターン生" loading="lazy" draggable="false"></div>
+          <figcaption><span class="g-no">02</span><span class="g-tag">INTRODUCTION</span><span class="g-cap">要件定義からPDCAまで、戦略設計の流れを共有。</span></figcaption>
+        </figure>
+        <figure class="g-slide">
+          <div class="ph"><img src="./shiko-senryaku/work1.jpg" alt="テーブルで課題を書き出す参加者" loading="lazy" draggable="false"></div>
+          <figcaption><span class="g-no">03</span><span class="g-tag">WORK 01</span><span class="g-cap">まずは、何を解くべきかを書き出す。</span></figcaption>
+        </figure>
+        <figure class="g-slide">
+          <div class="ph"><img src="./shiko-senryaku/work2.jpg" alt="チームで意見を出し合う参加者" loading="lazy" draggable="false"></div>
+          <figcaption><span class="g-no">04</span><span class="g-tag">TEAM WORK</span><span class="g-cap">チームで意見を出し合い、打ち手を絞る。</span></figcaption>
+        </figure>
+        <figure class="g-slide">
+          <div class="ph"><img src="./shiko-senryaku/work3.jpg" alt="複数のテーブルに分かれてワークに取り組む会場の様子" loading="lazy" draggable="false"></div>
+          <figcaption><span class="g-no">05</span><span class="g-tag">SUPPORT</span><span class="g-cap">インターン生もテーブルを回り、一緒に考えます。</span></figcaption>
+        </figure>
+        <figure class="g-slide">
+          <div class="ph"><img src="./shiko-senryaku/lunch.jpg" alt="お昼休憩に参加者とインターン生が話す様子" loading="lazy" draggable="false"></div>
+          <figcaption><span class="g-no">06</span><span class="g-tag">LUNCH</span><span class="g-cap">お昼は、インターン生と一緒に。</span></figcaption>
+        </figure>
+        <figure class="g-slide">
+          <div class="ph"><img src="./shiko-senryaku/present.jpg" alt="スライドを使って話すインターン生" loading="lazy" draggable="false"></div>
+          <figcaption><span class="g-no">07</span><span class="g-tag">PRESENTATION</span><span class="g-cap">インターン生のプレゼンも。</span></figcaption>
+        </figure>
+      </div>
+      <div class="wrap g-ctrl">
+        <p class="g-count en" aria-live="polite"><b id="gNow">01</b> / <span id="gTotal">07</span></p>
+        <div class="g-bar" aria-hidden="true"><i id="gBar"></i></div>
+        <div class="g-btns">
+          <button type="button" class="g-btn" id="gPrev" aria-label="前の写真">←</button>
+          <button type="button" class="g-btn" id="gNext" aria-label="次の写真">→</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= SCHEDULE ================= -->
   <section id="schedule">
     <div class="wrap">
       <div class="sec-head reveal">
-        <p class="sec-label"><span class="no">03</span>SCHEDULE</p>
+        <p class="sec-label"><span class="no">04</span>SCHEDULE</p>
         <h2 class="sec-title">当日の流れ</h2>
         <p class="sec-lead">集合は10:45、開始は11:00です。</p>
       </div>
@@ -467,24 +564,19 @@
   <section class="after" id="after">
     <div class="wrap">
       <div class="sec-head reveal">
-        <p class="sec-label"><span class="no">04</span>AFTER</p>
+        <p class="sec-label"><span class="no">05</span>AFTER</p>
         <h2 class="sec-title">参加したあとのこと</h2>
       </div>
       <div class="after-list reveal">
         <div class="after-item">
-          <span class="en">CAPACITY</span>
-          <p class="big en">15<small>名</small></p>
-          <p>少人数のチームで、全員が発言・発表します。</p>
-        </div>
-        <div class="after-item">
           <span class="en">INVITATION</span>
-          <h3>各チームから1名、<br>代表面談へ</h3>
-          <p>当日の取り組みをもとに、代表と話す機会をご用意します。</p>
+          <h3>各チームから1名、<br>選考をスキップして代表面談へ</h3>
+          <p>当日の取り組みをもとに各チームから1名を選び、通常の選考ステップを経ずに、代表と直接お話しいただきます。</p>
         </div>
         <div class="after-item">
           <span class="en">NEXT STEP</span>
           <h3>希望者には、<br>1次面談のご案内</h3>
-          <p>終了後のアンケートで希望された方にご案内します。</p>
+          <p>代表面談に進まなかった方も、終了後のアンケートで希望された方には、通常選考の1次面談をご案内します。</p>
         </div>
       </div>
     </div>
@@ -494,14 +586,14 @@
   <section id="outline">
     <div class="wrap">
       <div class="sec-head reveal">
-        <p class="sec-label"><span class="no">05</span>OUTLINE</p>
+        <p class="sec-label"><span class="no">06</span>OUTLINE</p>
         <h2 class="sec-title">開催概要</h2>
       </div>
       <dl class="outline reveal">
         <div><dt>日時</dt><dd><span data-fill="datesLong"></span><small>11:00〜15:00（集合・受付 10:45〜）</small></dd></div>
         <div><dt>会場</dt><dd data-fill="venueLong"></dd></div>
         <div><dt>対象</dt><dd data-fill="target"></dd></div>
-        <div><dt>定員</dt><dd>15名</dd></div>
+        <div><dt>定員</dt><dd>20名<small>定員を超えた場合は、お申し込み順にキャンセル待ちとしてご案内します。</small></dd></div>
         <div><dt>参加費</dt><dd data-fill="fee"></dd></div>
         <div><dt>持ち物</dt><dd data-fill="bring"></dd></div>
         <div><dt>申込締切</dt><dd data-fill="deadline"></dd></div>
@@ -513,7 +605,7 @@
   <section class="entry" id="entry">
     <div class="wrap entry-grid">
       <aside class="entry-side">
-        <p class="sec-label"><span class="no">06</span>ENTRY</p>
+        <p class="sec-label"><span class="no">07</span>ENTRY</p>
         <h2 class="sec-title">参加を申し込む</h2>
         <p class="sec-lead" style="font-size:.9rem">入力は2分ほどで終わります。</p>
         <ol class="stepper" id="stepper">
@@ -666,6 +758,7 @@
       bring: '筆記用具',
       deadline: '2027年1月16日（土）23:59',
       deadlineAt: '2027-01-16T23:59:59+09:00', // これを過ぎるとフォームが自動で閉じる
+      full: false, // 定員に達したら true にして再アップロード → フォームが「満席」表示で閉じる
       gradYears: ['2029年', '2030年', '2031年'],
       sources: ['WISE公式HP', 'Instagram', 'X', 'Wantedly', 'LinkedIn', '友人・知人の紹介', '大学・キャリアセンター', 'その他']
     };
@@ -711,6 +804,67 @@
     } else {
       document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-in'));
     }
+
+    /* ---------- Scene gallery（スワイプ / ボタン / マウスドラッグ） ---------- */
+    (() => {
+      const track = document.getElementById('gTrack');
+      const slides = [...track.querySelectorAll('.g-slide')];
+      const prev = document.getElementById('gPrev');
+      const next = document.getElementById('gNext');
+      const nowEl = document.getElementById('gNow');
+      const barEl = document.getElementById('gBar');
+      const pad2 = n => String(n).padStart(2, '0');
+      document.getElementById('gTotal').textContent = pad2(slides.length);
+
+      const maxScroll = () => track.scrollWidth - track.clientWidth;
+      const offsetOf = i => slides[i].offsetLeft - slides[0].offsetLeft;
+      function currentIndex() {
+        if (track.scrollLeft >= maxScroll() - 4) return slides.length - 1;
+        let best = 0;
+        slides.forEach((s, i) => { if (Math.abs(offsetOf(i) - track.scrollLeft) < Math.abs(offsetOf(best) - track.scrollLeft)) best = i; });
+        return best;
+      }
+      function update() {
+        const i = currentIndex();
+        nowEl.textContent = pad2(i + 1);
+        barEl.style.width = ((i + 1) / slides.length * 100) + '%';
+        prev.disabled = track.scrollLeft <= 4;
+        next.disabled = track.scrollLeft >= maxScroll() - 4;
+      }
+      const go = i => track.scrollTo({ left: offsetOf(Math.max(0, Math.min(slides.length - 1, i))), behavior: 'smooth' });
+      prev.addEventListener('click', () => go(currentIndex() - 1));
+      next.addEventListener('click', () => go(currentIndex() + 1));
+      track.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+
+      // PCでもマウスでつかんで横にスワイプできるように
+      let startX = 0, startLeft = 0, startIdx = 0, dragging = false;
+      track.addEventListener('pointerdown', e => {
+        if (e.pointerType !== 'mouse' || e.button !== 0) return;
+        dragging = true; startX = e.clientX; startLeft = track.scrollLeft; startIdx = currentIndex();
+        track.setPointerCapture(e.pointerId);
+      });
+      track.addEventListener('pointermove', e => {
+        if (!dragging) return;
+        const dx = e.clientX - startX;
+        if (Math.abs(dx) > 4) track.classList.add('is-dragging');
+        track.scrollLeft = startLeft - dx;
+      });
+      const endDrag = e => {
+        if (!dragging) return;
+        dragging = false;
+        const moved = track.scrollLeft - startLeft;
+        track.classList.remove('is-dragging');
+        const i = currentIndex();
+        // 少しでも引っぱったら、その方向へ最低1枚は進める
+        if (moved > 40) go(Math.max(i, startIdx + 1));
+        else if (moved < -40) go(Math.min(i, startIdx - 1));
+        else go(startIdx);
+      };
+      track.addEventListener('pointerup', endDrag);
+      track.addEventListener('pointercancel', endDrag);
+    })();
 
     /* ---------- Multi-step form ---------- */
     const form = document.getElementById('entryForm');
@@ -858,12 +1012,12 @@
 
     render(false);
 
-    // 締切後はフォームを閉じる
-    if (Date.now() > new Date(EVENT.deadlineAt).getTime()) {
+    // 締切後・満席時はフォームを閉じる
+    if (EVENT.full || Date.now() > new Date(EVENT.deadlineAt).getTime()) {
       steps.forEach(s => s.classList.remove('is-current'));
       document.getElementById('stepNav').hidden = true;
       const t = document.getElementById('thanks');
-      t.querySelector('h3').innerHTML = '今回の受付は、<br>終了しました。';
+      t.querySelector('h3').innerHTML = EVENT.full ? '定員に達したため、<br>受付を終了しました。' : '今回の受付は、<br>終了しました。';
       t.querySelector('p').innerHTML = 'たくさんのお申し込み、ありがとうございました。<br>次回の開催は、WISEの公式サイトでお知らせします。';
       t.classList.add('is-current');
       document.querySelectorAll('a[href="#entry"] span:first-child').forEach(s => { s.textContent = '受付は終了しました'; });
