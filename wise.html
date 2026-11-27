@@ -2973,7 +2973,7 @@
       .event-item { grid-template-columns: 1fr; gap: 4px; padding: 12px 0; }
     }
   </style>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>
@@ -3858,6 +3858,19 @@
       'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtjeGJuYWFjY2p3cWpra3ZocnZtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgwMDAyMTQsImV4cCI6MjA5MzU3NjIxNH0.3mmxurljtN4cqrs7q1SF6mxFgbNmJMaeq8IYroJcaNM'
     );
 
+    // ── HTML/URL を安全に埋め込むためのヘルパー（記事データは管理画面から入るため必ず通す）──
+    function esc(v) {
+      return String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+    function safeUrl(u, fallback = '#') {
+      const s = String(u ?? '').trim();
+      if (!s) return fallback;
+      try {
+        const url = new URL(s, location.href);
+        return ['http:', 'https:'].includes(url.protocol) ? s : fallback;
+      } catch { return fallback; }
+    }
+
     // ── Infographic animation ────────────────────────────────
     const infoObs = new IntersectionObserver(entries => {
       entries.forEach(e => {
@@ -3890,9 +3903,9 @@
           ACTIVITIES.filter(a => a.tag !== 'ALUMNI' && a.template !== 'alumni').slice(0, 4).forEach(a => {
             eventsList.innerHTML += `
               <a href="#journal" class="event-item">
-                <span class="event-date">${a.date}</span>
-                <span class="event-tag">${a.tag}</span>
-                <span class="event-title">${a.title}</span>
+                <span class="event-date">${esc(a.date)}</span>
+                <span class="event-tag">${esc(a.tag)}</span>
+                <span class="event-title">${esc(a.title)}</span>
               </a>`;
           });
         }
@@ -3905,9 +3918,9 @@
       ACTIVITIES.slice(0, 4).forEach(a => {
         eventsList.innerHTML += `
           <a href="#journal" class="event-item">
-            <span class="event-date">${a.date}</span>
-            <span class="event-tag">${a.tag}</span>
-            <span class="event-title">${a.title}</span>
+            <span class="event-date">${esc(a.date)}</span>
+            <span class="event-tag">${esc(a.tag)}</span>
+            <span class="event-title">${esc(a.title)}</span>
           </a>`;
       });
     }
@@ -3946,20 +3959,20 @@
       filtered.forEach(a => {
         const coverHtml = (a.tag === 'ALUMNI' || a.template === 'alumni')
           ? `<div class="journal-card-alumni-cover">
-               <span class="journal-card-alumni-cover-initials">${_alumniInitials(a.nameEn)}</span>
-               ${a.catchcopy ? `<span class="journal-card-alumni-cover-catchcopy">${a.catchcopy}</span>` : ''}
+               <span class="journal-card-alumni-cover-initials">${esc(_alumniInitials(a.nameEn))}</span>
+               ${a.catchcopy ? `<span class="journal-card-alumni-cover-catchcopy">${esc(a.catchcopy)}</span>` : ''}
              </div>`
-          : `<div class="journal-card-img"><img src="${a.img}" alt=""></div>`;
+          : `<div class="journal-card-img"><img src="${esc(safeUrl(a.img, ''))}" alt=""></div>`;
         track.innerHTML += `
-          <a href="${a.slug ? `article.html?slug=${a.slug}` : a.id ? `article.html?id=${a.id}` : (a.url || '#')}" ${!a.id && !a.slug && a.url ? 'target="_blank" rel="noopener"' : ''} class="journal-card">
+          <a href="${esc(a.slug ? `article.html?slug=${encodeURIComponent(a.slug)}` : a.id ? `article.html?id=${encodeURIComponent(a.id)}` : safeUrl(a.url))}" ${!a.id && !a.slug && a.url ? 'target="_blank" rel="noopener"' : ''} class="journal-card">
             ${coverHtml}
             <div class="journal-card-body">
               <div class="journal-card-meta">
-                <span class="journal-card-date">${a.date}</span>
-                <span class="journal-card-tag">${a.tag}</span>
+                <span class="journal-card-date">${esc(a.date)}</span>
+                <span class="journal-card-tag">${esc(a.tag)}</span>
               </div>
-              <h3 class="journal-card-title">${a.cardTitle || a.title || ''}</h3>
-              <p class="journal-card-excerpt">${a.subHeader || ''}</p>
+              <h3 class="journal-card-title">${esc(a.cardTitle || a.title || '')}</h3>
+              <p class="journal-card-excerpt">${esc(a.subHeader || '')}</p>
               <span class="journal-card-arrow">READ MORE →</span>
             </div>
           </a>`;
@@ -3977,7 +3990,7 @@
     // Auto-select filter from URL param (e.g. ?filter=INTERN#journal)
     const _urlFilter = new URLSearchParams(window.location.search).get('filter');
     if (_urlFilter) {
-      const _btn = document.querySelector(`.j-filter[data-filter="${_urlFilter}"]`);
+      const _btn = document.querySelector(`.j-filter[data-filter="${CSS.escape(_urlFilter)}"]`);
       if (_btn) {
         document.querySelectorAll('.j-filter').forEach(b => b.classList.remove('active'));
         _btn.classList.add('active');
