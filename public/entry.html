@@ -150,10 +150,42 @@
     .ack-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
     .ack-list span { font-size: .76rem; padding: 2px 10px; background: #fff; border: 1px solid var(--line-gray); letter-spacing: .04em; }
     .perk {
-      margin: 14px 0 0; padding: 11px 16px; background: #EFF6FF; border-left: 2px solid var(--wise-accent);
-      font-size: .8rem; color: var(--wise-blue); letter-spacing: .05em; line-height: 1.6;
+      display: flex; align-items: center; gap: 12px;
+      margin: 16px 0 0; padding: 14px 18px; background: #EFF6FF; border: 1px solid #BFDBFE;
+      font-size: .88rem; color: var(--wise-blue); letter-spacing: .05em; line-height: 1.6; transition: all .4s var(--ease);
     }
-    .perk b { font-weight: 900; }
+    .perk b { font-weight: 900; font-size: 1.02rem; }
+    .perk .perk-icon { flex-shrink: 0; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--wise-blue); color: #fff; font-size: .8rem; }
+    .perk.is-on { background: var(--wise-blue); border-color: var(--wise-blue); color: #fff; box-shadow: 0 14px 28px -16px rgba(30,64,175,.7); }
+    .perk.is-on .perk-icon { background: #fff; color: var(--wise-blue); }
+    .perk .on-text { display: none; }
+    .perk.is-on .on-text { display: inline; }
+    .perk.is-on .off-text { display: none; }
+    .chip .chip-tag { margin-left: 8px; font-size: .64rem; font-weight: 700; padding: 1px 6px; background: var(--wise-accent); color: #fff; letter-spacing: .04em; }
+    .chip input:checked + span .chip-tag { background: #fff; color: var(--wise-navy); }
+
+    /* 公式HP特典（左パネル / スマホ上部） */
+    .perk-hero {
+      position: relative; overflow: hidden; margin: 0 0 clamp(18px, 3.5vh, 32px); padding: 18px 20px 16px;
+      background: linear-gradient(135deg, var(--wise-navy), var(--wise-blue)); color: #fff;
+      box-shadow: 0 20px 40px -24px rgba(30,64,175,.8);
+    }
+    .perk-hero::after { content: '✦'; position: absolute; right: 14px; top: 8px; font-size: 2.6rem; color: rgba(255,255,255,.12); line-height: 1; }
+    .perk-hero-badge { display: inline-block; font-size: .66rem; font-weight: 700; letter-spacing: .2em; padding: 2px 10px; background: #fff; color: var(--wise-blue); }
+    .perk-hero-main { font-size: 1.5rem; font-weight: 900; letter-spacing: .1em; line-height: 1.4; margin-top: 8px; }
+    .perk-hero-main b { color: #93C5FD; }
+    .perk-hero-sub { font-size: .76rem; color: rgba(255,255,255,.78); letter-spacing: .04em; line-height: 1.6; margin-top: 4px; }
+
+    select.input {
+      cursor: pointer; padding-right: 40px;
+      background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+      background-position: calc(100% - 20px) 52%, calc(100% - 14px) 52%; background-size: 6px 6px; background-repeat: no-repeat;
+    }
+    select.input:invalid { color: #94A3B8; }
+    .with-suffix { position: relative; }
+    .with-suffix .input { padding-right: 48px; }
+    .with-suffix .suffix { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); color: var(--text-gray); font-size: .92rem; pointer-events: none; }
+    .field-row-pref { grid-template-columns: 180px 1fr; }
     .sub-panel {
       margin: -12px 0 30px; padding: 20px 22px 2px; border-left: 2px solid var(--wise-accent); background: var(--bg-soft);
       display: grid; grid-template-columns: auto 1fr; gap: 0 20px; align-items: start; animation: stepIn .4s var(--ease);
@@ -240,6 +272,15 @@
       .page { display: flex; flex-direction: column; gap: 0; padding: 0; align-items: stretch; }
       .side { padding: 14px 20px 0; background: #fff; }
       .side-title, .side-lead, .explore { display: none; }
+      .perk-hero { margin: 0 0 14px; padding: 10px 14px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+      .perk-hero::after { display: none; }
+      .perk-hero-main { font-size: 1rem; margin: 0; letter-spacing: .06em; }
+      .perk-hero-sub { display: none; }
+      .perk-hero-badge { font-size: .6rem; padding: 1px 8px; }
+      .field-row-pref { grid-template-columns: 130px 1fr; }
+      .perk { padding: 12px 14px; font-size: .82rem; }
+      .chip span { position: relative; }
+      .chip .chip-tag { position: absolute; top: -9px; right: -4px; margin: 0; font-size: .56rem; padding: 1px 5px; font-style: normal; }
       .thanks-links { grid-template-columns: 1fr; }
       .thanks-links a { display: flex; gap: 12px; align-items: center; text-align: left; padding: 12px 16px; }
       .thanks-links .en { min-width: 8.5em; }
@@ -304,11 +345,17 @@
       <span class="side-label">ENTRY FORM</span>
       <h1 class="side-title">あなたのことを、<br>聞かせてください。</h1>
       <p class="side-lead"><strong>3</strong>分で完了します。</p>
+      <div class="perk-hero">
+        <span class="perk-hero-badge">公式HP限定</span>
+        <p class="perk-hero-main">一次選考<b>免除</b></p>
+        <p class="perk-hero-sub">公式HPからのエントリーは、<br>一次選考が免除されます。</p>
+      </div>
       <ol class="stepper" id="stepper">
         <li class="is-active"><span class="s-en">STEP 01</span><span class="s-ja">基本情報</span></li>
-        <li><span class="s-en">STEP 02</span><span class="s-ja">連絡先・出勤</span></li>
-        <li><span class="s-en">STEP 03</span><span class="s-ja">応募情報</span></li>
-        <li><span class="s-en">STEP 04</span><span class="s-ja">確認</span></li>
+        <li><span class="s-en">STEP 02</span><span class="s-ja">連絡先</span></li>
+        <li><span class="s-en">STEP 03</span><span class="s-ja">出勤</span></li>
+        <li><span class="s-en">STEP 04</span><span class="s-ja">応募情報</span></li>
+        <li><span class="s-en">STEP 05</span><span class="s-ja">確認</span></li>
       </ol>
       <nav class="explore" aria-label="WISEについて">
         <span class="explore-label">MORE ABOUT WISE</span>
@@ -321,7 +368,7 @@
       <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;">
       <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
       <div class="form-head" id="formHead">
-        <span class="count"><b id="stepNum">1</b>/ 4</span>
+        <span class="count"><b id="stepNum">1</b>/ 5</span>
         <span class="pct" id="pct">0% COMPLETE</span>
       </div>
 
@@ -361,8 +408,8 @@
 
         <!-- Step 2 -->
         <div class="step" data-step="2">
-          <h2 class="step-title">連絡先・出勤条件</h2>
-          <p class="step-desc">選考のご案内と、シフトの参考にします。</p>
+          <h2 class="step-title">連絡先・居住地</h2>
+          <p class="step-desc">選考のご案内と、通勤の目安の確認に使います。</p>
           <div class="field">
             <label class="label" for="email">メールアドレス <span class="req">必須</span></label>
             <input class="input" id="email" name="email" type="email" placeholder="you@example.com" required autocomplete="email">
@@ -374,6 +421,85 @@
             <p class="hint">ハイフンなし・半角数字で入力してください</p>
             <p class="err">ハイフンなしの10〜11桁で入力してください（例：09012345678）</p>
           </div>
+          <div class="field-row field-row-pref">
+            <div class="field">
+              <label class="label" for="pref">都道府県 <span class="req">必須</span></label>
+              <select class="input" id="pref" name="pref" required autocomplete="address-level1">
+                <option value="" disabled selected>選択</option>
+                <optgroup label="首都圏">
+                  <option value="東京都">東京都</option>
+                  <option value="神奈川県">神奈川県</option>
+                  <option value="埼玉県">埼玉県</option>
+                  <option value="千葉県">千葉県</option>
+                </optgroup>
+                <optgroup label="その他の地域">
+                  <option value="北海道">北海道</option>
+                  <option value="青森県">青森県</option>
+                  <option value="岩手県">岩手県</option>
+                  <option value="宮城県">宮城県</option>
+                  <option value="秋田県">秋田県</option>
+                  <option value="山形県">山形県</option>
+                  <option value="福島県">福島県</option>
+                  <option value="茨城県">茨城県</option>
+                  <option value="栃木県">栃木県</option>
+                  <option value="群馬県">群馬県</option>
+                  <option value="新潟県">新潟県</option>
+                  <option value="富山県">富山県</option>
+                  <option value="石川県">石川県</option>
+                  <option value="福井県">福井県</option>
+                  <option value="山梨県">山梨県</option>
+                  <option value="長野県">長野県</option>
+                  <option value="岐阜県">岐阜県</option>
+                  <option value="静岡県">静岡県</option>
+                  <option value="愛知県">愛知県</option>
+                  <option value="三重県">三重県</option>
+                  <option value="滋賀県">滋賀県</option>
+                  <option value="京都府">京都府</option>
+                  <option value="大阪府">大阪府</option>
+                  <option value="兵庫県">兵庫県</option>
+                  <option value="奈良県">奈良県</option>
+                  <option value="和歌山県">和歌山県</option>
+                  <option value="鳥取県">鳥取県</option>
+                  <option value="島根県">島根県</option>
+                  <option value="岡山県">岡山県</option>
+                  <option value="広島県">広島県</option>
+                  <option value="山口県">山口県</option>
+                  <option value="徳島県">徳島県</option>
+                  <option value="香川県">香川県</option>
+                  <option value="愛媛県">愛媛県</option>
+                  <option value="高知県">高知県</option>
+                  <option value="福岡県">福岡県</option>
+                  <option value="佐賀県">佐賀県</option>
+                  <option value="長崎県">長崎県</option>
+                  <option value="熊本県">熊本県</option>
+                  <option value="大分県">大分県</option>
+                  <option value="宮崎県">宮崎県</option>
+                  <option value="鹿児島県">鹿児島県</option>
+                  <option value="沖縄県">沖縄県</option>
+                </optgroup>
+              </select>
+              <p class="err">選択してください</p>
+            </div>
+            <div class="field">
+              <label class="label" for="city">市区町村 <span class="req">必須</span></label>
+              <input class="input" id="city" name="city" placeholder="例：世田谷区" required autocomplete="address-level2">
+              <p class="err">市区町村を入力してください</p>
+            </div>
+          </div>
+          <div class="field">
+            <label class="label" for="station">最寄駅 <span class="req">必須</span></label>
+            <div class="with-suffix">
+              <input class="input" id="station" name="station" placeholder="例：三軒茶屋" required>
+              <span class="suffix">駅</span>
+            </div>
+            <p class="err">最寄駅を入力してください</p>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step" data-step="3">
+          <h2 class="step-title">出勤条件</h2>
+          <p class="step-desc">シフトの参考にします。</p>
           <div class="field" data-group="days" data-min="2">
             <span class="label">希望出勤曜日 <small>（2日以上・複数選択可）</small><span class="req">必須</span></span>
             <div class="chips chips-days">
@@ -395,16 +521,27 @@
             </label>
             <p class="err">出社条件の確認が必要です</p>
           </div>
+          <div class="field" data-group="commute">
+            <span class="label">弊社までのおおよその通勤時間 <span class="req">必須</span></span>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="commute" value="30分以内"><span>30分以内</span></label>
+              <label class="chip"><input type="radio" name="commute" value="30分〜1時間"><span>30分〜1時間</span></label>
+              <label class="chip"><input type="radio" name="commute" value="1時間〜1時間半"><span>1時間〜1時間半</span></label>
+              <label class="chip"><input type="radio" name="commute" value="1時間半以上"><span>1時間半以上</span></label>
+            </div>
+            <p class="hint">オフィス：東京都中央区銀座（東銀座駅 最寄り）</p>
+            <p class="err">いずれかを選んでください</p>
+          </div>
         </div>
 
-        <!-- Step 3 -->
-        <div class="step" data-step="3">
+        <!-- Step 4 -->
+        <div class="step" data-step="4">
           <h2 class="step-title">応募情報</h2>
           <p class="step-desc">あと少しで完了です。</p>
           <div class="field" data-group="media">
             <span class="label">応募媒体 <span class="req">必須</span></span>
             <div class="chips">
-              <label class="chip"><input type="radio" name="media" value="公式HP"><span>公式HP</span></label>
+              <label class="chip"><input type="radio" name="media" value="公式HP"><span>公式HP<em class="chip-tag">一次免除</em></span></label>
               <label class="chip"><input type="radio" name="media" value="Infra"><span>Infra</span></label>
               <label class="chip"><input type="radio" name="media" value="Renew"><span>Renew</span></label>
               <label class="chip"><input type="radio" name="media" value="Kokoshiro"><span>Kokoshiro</span></label>
@@ -413,7 +550,17 @@
               <label class="chip"><input type="radio" name="media" value="その他"><span>その他</span></label>
             </div>
             <p class="err">応募媒体を選んでください</p>
-            <p class="perk">✦ 公式HPからのエントリーは、<b>一次選考が免除</b>されます。</p>
+            <p class="perk" id="perk"><span class="perk-icon">✦</span><span><span class="off-text">公式HPからのエントリーは、<b>一次選考が免除</b>されます。</span><span class="on-text"><b>一次選考免除</b>が適用されます。</span></span></p>
+          </div>
+          <div class="sub-panel sub-panel-single" id="scoutPanel" hidden>
+            <div class="field" data-group="scout">
+              <span class="label">弊社（WISE）からのスカウトですか？ <span class="req">必須</span></span>
+              <div class="chips">
+                <label class="chip"><input type="radio" name="scout" value="はい"><span>はい</span></label>
+                <label class="chip"><input type="radio" name="scout" value="いいえ"><span>いいえ</span></label>
+              </div>
+              <p class="err">いずれかを選んでください</p>
+            </div>
           </div>
           <div class="sub-panel sub-panel-single" id="linkedinPanel" hidden>
             <div class="field">
@@ -448,8 +595,8 @@
           </div>
         </div>
 
-        <!-- Step 4 -->
-        <div class="step" data-step="4">
+        <!-- Step 5 -->
+        <div class="step" data-step="5">
           <h2 class="step-title">入力内容の確認</h2>
           <p class="step-desc">内容に間違いがなければ、送信してください。</p>
           <dl class="confirm" id="confirm"></dl>
@@ -490,6 +637,9 @@
     // Apps Script ウェブアプリのURL（gas/Code.gs をデプロイして発行されたもの）。空ならモック送信
     const ENTRY_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzPbGGek3w_azL6EJ74GFaYJOmJE4_HgScKyzJqiK3xv-MvmfgCFfbgF40h-cnmy_X55Q/exec';
 
+    // 弊社からスカウトを送っている可能性がある媒体（gas/Code.gs の SCOUT_MEDIA と同じ）
+    const SCOUT_MEDIA = ['Infra', 'Renew', 'Kokoshiro', 'Wantedly'];
+
     // Multi-step form
     const form = document.getElementById('entryForm');
     const steps = [...form.querySelectorAll('.step')];
@@ -511,7 +661,7 @@
 
     function validate(stepEl) {
       let ok = true;
-      stepEl.querySelectorAll('input[required]').forEach(input => {
+      stepEl.querySelectorAll('input[required], select[required]').forEach(input => {
         if (!isShown(input)) return;
         const field = input.closest('.field');
         const v = input.value.trim();
@@ -538,11 +688,14 @@
       if (media === 'その他') media += `（${fd.get('otherType')}：${fd.get('otherDetail')}）`;
       if (media === 'LinkedIn') media += `（紹介者：${fd.get('referrer')}）`;
       if (media === '公式HP') media += '（一次選考免除）';
+      if (SCOUT_MEDIA.includes(media)) media += `（弊社スカウト：${fd.get('scout')}）`;
+      const station = String(fd.get('station') || '').trim().replace(/駅$/, '');
       const roleLabel = { MD: 'マーケティング（MD）', SD: 'セールス（SD）', iTS: 'IT戦略（iTS）' }[fd.get('role')];
       const rows = [
         ['氏名', `${fd.get('lastName')} ${fd.get('firstName')}`], ['大学', fd.get('school')], ['卒業年度', fd.get('grad')],
         ['メールアドレス', fd.get('email')], ['電話番号', fd.get('tel')],
-        ['希望出勤曜日', fd.getAll('days').join('・')], ['出社条件', fd.get('workAck')],
+        ['居住地', `${fd.get('pref') || ''}${fd.get('city') || ''}`], ['最寄駅', station ? `${station}駅` : ''],
+        ['希望出勤曜日', fd.getAll('days').join('・')], ['出社条件', fd.get('workAck')], ['通勤時間', fd.get('commute')],
         ['応募媒体', media], ['希望職種', roleLabel]
       ];
       const dl = document.getElementById('confirm');
@@ -595,6 +748,7 @@
       data.days = fd.getAll('days');
       if (data.media !== 'その他') { delete data.otherType; delete data.otherDetail; }
       if (data.media !== 'LinkedIn') delete data.referrer;
+      if (!SCOUT_MEDIA.includes(data.media)) delete data.scout;
       return data;
     }
 
@@ -661,7 +815,10 @@
       if (group) group.classList.remove('is-error');
       if (e.target.name === 'media') {
         otherPanel.hidden = e.target.value !== 'その他';
-        document.getElementById('linkedinPanel').hidden = e.target.value !== 'LinkedIn';      }
+        document.getElementById('linkedinPanel').hidden = e.target.value !== 'LinkedIn';
+        document.getElementById('scoutPanel').hidden = !SCOUT_MEDIA.includes(e.target.value);
+        document.getElementById('perk').classList.toggle('is-on', e.target.value === '公式HP');
+      }
       if (e.target.name === 'otherType') {
         const isEvent = e.target.value === 'イベント';
         otherDetailLabel.textContent = isEvent ? 'イベント名' : '紹介者のお名前';
