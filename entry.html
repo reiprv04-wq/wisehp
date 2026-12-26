@@ -559,20 +559,12 @@
               <label class="chip"><input type="radio" name="media" value="Kokoshiro"><span>Kokoshiro</span></label>
               <label class="chip"><input type="radio" name="media" value="Wantedly"><span>Wantedly</span></label>
               <label class="chip"><input type="radio" name="media" value="LinkedIn"><span>LinkedIn</span></label>
+              <label class="chip"><input type="radio" name="media" value="紹介"><span>紹介</span></label>
+              <label class="chip"><input type="radio" name="media" value="イベント"><span>イベント</span></label>
               <label class="chip"><input type="radio" name="media" value="その他"><span>その他</span></label>
             </div>
             <p class="err">応募媒体を選んでください</p>
             <p class="perk" id="perk"><span class="perk-en"><span class="off-en">PRIVILEGE</span><span class="on-en">APPLIED</span></span><span><span class="off-text">公式HPからのエントリーは、<b>一次選考が免除</b>されます。</span><span class="on-text"><b>一次選考免除</b>が適用されます。</span></span></p>
-          </div>
-          <div class="sub-panel sub-panel-single" id="scoutPanel" hidden>
-            <div class="field" data-group="scout">
-              <span class="label">弊社（WISE）からのスカウトですか？ <span class="req">必須</span></span>
-              <div class="chips">
-                <label class="chip"><input type="radio" name="scout" value="はい"><span>はい</span></label>
-                <label class="chip"><input type="radio" name="scout" value="いいえ"><span>いいえ</span></label>
-              </div>
-              <p class="err">いずれかを選んでください</p>
-            </div>
           </div>
           <div class="sub-panel sub-panel-single" id="linkedinPanel" hidden>
             <div class="field">
@@ -581,18 +573,10 @@
               <p class="err">紹介者のお名前を入力してください</p>
             </div>
           </div>
-          <div class="sub-panel" id="otherPanel" hidden>
-            <div class="field" data-group="otherType">
-              <span class="label">「その他」の内容 <span class="req">必須</span></span>
-              <div class="chips">
-                <label class="chip"><input type="radio" name="otherType" value="紹介"><span>紹介</span></label>
-                <label class="chip"><input type="radio" name="otherType" value="イベント"><span>イベント</span></label>
-              </div>
-              <p class="err">いずれかを選んでください</p>
-            </div>
-            <div class="field" id="otherDetailField" hidden>
+          <div class="sub-panel sub-panel-single" id="otherPanel" hidden>
+            <div class="field">
               <label class="label" for="otherDetail"><span id="otherDetailLabel">紹介者のお名前</span> <span class="req">必須</span></label>
-              <input class="input" id="otherDetail" name="otherDetail" required>
+              <input class="input" id="otherDetail" name="otherDetail" maxlength="100" required>
               <p class="err">入力してください</p>
             </div>
           </div>
@@ -649,8 +633,12 @@
     // Apps Script ウェブアプリのURL（gas/Code.gs をデプロイして発行されたもの）。空ならモック送信
     const ENTRY_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzPbGGek3w_azL6EJ74GFaYJOmJE4_HgScKyzJqiK3xv-MvmfgCFfbgF40h-cnmy_X55Q/exec';
 
-    // 弊社からスカウトを送っている可能性がある媒体（gas/Code.gs の SCOUT_MEDIA と同じ）
-    const SCOUT_MEDIA = ['Infra', 'Renew', 'Kokoshiro', 'Wantedly'];
+    // 応募媒体で「紹介・イベント・その他」を選んだときに出す入力欄
+    const OTHER_FIELDS = {
+      '紹介': { label: '紹介者のお名前', placeholder: '例）山田 花子' },
+      'イベント': { label: 'イベント名', placeholder: '例）WISE キャリアセミナー' },
+      'その他': { label: 'WISEを知ったきっかけ', placeholder: 'ご自由にご記入ください' }
+    };
 
     // Multi-step form
     const form = document.getElementById('entryForm');
@@ -697,10 +685,9 @@
     function buildConfirm() {
       const fd = new FormData(form);
       let media = fd.get('media');
-      if (media === 'その他') media += `（${fd.get('otherType')}：${fd.get('otherDetail')}）`;
+      if (OTHER_FIELDS[media]) media += `（${fd.get('otherDetail')}）`;
       if (media === 'LinkedIn') media += `（紹介者：${fd.get('referrer')}）`;
       if (media === '公式HP') media += '（一次選考免除）';
-      if (SCOUT_MEDIA.includes(media)) media += `（弊社スカウト：${fd.get('scout')}）`;
       const station = String(fd.get('station') || '').trim().replace(/駅$/, '');
       const roleLabel = { MD: 'マーケティング（MD）', SD: 'セールス（SD）', iTS: 'IT戦略（iTS）' }[fd.get('role')];
       const rows = [
@@ -758,9 +745,14 @@
       const fd = new FormData(form);
       const data = Object.fromEntries(fd.entries());
       data.days = fd.getAll('days');
-      if (data.media !== 'その他') { delete data.otherType; delete data.otherDetail; }
+      if (OTHER_FIELDS[data.media]) {
+        // 受信側（gas/Code.gs）は「紹介」「イベント」も media: その他 + otherType で受け取る
+        data.otherType = data.media;
+        data.media = 'その他';
+      } else {
+        delete data.otherDetail;
+      }
       if (data.media !== 'LinkedIn') delete data.referrer;
-      if (!SCOUT_MEDIA.includes(data.media)) delete data.scout;
       return data;
     }
 
@@ -817,25 +809,24 @@
         .slice(0, 11);
     });
 
-    // 応募媒体「その他」→ 紹介 / イベント の詳細入力
+    // 応募媒体「紹介・イベント・その他」→ 詳細入力
     const otherPanel = document.getElementById('otherPanel');
-    const otherDetailField = document.getElementById('otherDetailField');
     const otherDetail = document.getElementById('otherDetail');
     const otherDetailLabel = document.getElementById('otherDetailLabel');
     form.addEventListener('change', e => {
       const group = e.target.closest('[data-group]');
       if (group) group.classList.remove('is-error');
       if (e.target.name === 'media') {
-        otherPanel.hidden = e.target.value !== 'その他';
+        const other = OTHER_FIELDS[e.target.value];
+        otherPanel.hidden = !other;
+        otherDetail.value = '';
+        otherDetail.closest('.field').classList.remove('is-error', 'is-ok');
+        if (other) {
+          otherDetailLabel.textContent = other.label;
+          otherDetail.placeholder = other.placeholder;
+        }
         document.getElementById('linkedinPanel').hidden = e.target.value !== 'LinkedIn';
-        document.getElementById('scoutPanel').hidden = !SCOUT_MEDIA.includes(e.target.value);
         document.getElementById('perk').classList.toggle('is-on', e.target.value === '公式HP');
-      }
-      if (e.target.name === 'otherType') {
-        const isEvent = e.target.value === 'イベント';
-        otherDetailLabel.textContent = isEvent ? 'イベント名' : '紹介者のお名前';
-        otherDetail.placeholder = isEvent ? '例）WISE キャリアセミナー' : '例）山田 花子';
-        otherDetailField.hidden = false;
       }
     });
 
